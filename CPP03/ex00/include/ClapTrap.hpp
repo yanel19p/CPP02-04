@@ -2,25 +2,25 @@
 # define CLAPTRAP_HPP
 
 # include <iostream>
+# include <string>
 
-class ClapTrap {
-    private:
-        std::string userName;
-        int         hitPoints;
-        int         energyPoints;
-        int         attackDamage;
+class ClapTrap
+{
+	private:
+		std::string	_name;
+		int			_hitPoints;
+		int			_energyPoints;
+		int			_attackDamage;
 
-    public:
-        // ocf
-        ClapTrap();// constructor por defecto
-        ~ClapTrap();// destructor
-        ClapTrap(const ClapTrap &copy); // constructor de copia
-        ClapTrap &operator=(const ClapTrap &copy); // operador de asignacion de copia
-
-
-        void attack(const std::string& target);
-        void takeDamage(unsigned int amount);
-        void beRepaired(unsigned int amount);
+	public:
+		ClapTrap();
+		ClapTrap(std::string name);
+		ClapTrap(const ClapTrap &copy);
+		ClapTrap &operator=(const ClapTrap &copy);
+		~ClapTrap();
+		void attack(const std::string& target);
+		void takeDamage(unsigned int amount);
+		void beRepaired(unsigned int amount);
 };
 
 #endif
